@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "fitness-mobile",
+    "name": "Rhett's Fitness",
     "slug": "fitness-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.rhettselby.fitness",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -26,6 +30,17 @@
       "expo-router",
       "expo-secure-store",
       "@react-native-community/datetimepicker"
-    ]
+    ],
+    "owner": "rhettselby",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "93d95078-72f9-4c61-bf9e-bcb0a01c5488"
+      }
+    }
   }
 }
