@@ -1,5 +1,5 @@
-// Login, sign-up and login check.
-// Backend: /users/api/login-jwt/, register-jwt/, check-auth-jwt/
+// Login, sign-up, login check and account deletion.
+// Backend: /users/api/login-jwt/, register-jwt/, check-auth-jwt/, delete-account-jwt/
 
 import type { User } from '@/types';
 
@@ -15,3 +15,8 @@ export const register = (username: string, password: string, email: string) =>
 
 export const checkAuth = () =>
   api<{ authenticated: boolean; user: User | null }>('/users/api/check-auth-jwt/');
+
+// Permanently deletes the logged-in account. A wrong password is a 400 and too many wrong
+// tries a 429, so neither is mistaken for an expired login (401).
+export const deleteAccount = (password: string) =>
+  api<{ success: true }>('/users/api/delete-account-jwt/', json({ password }));

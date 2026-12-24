@@ -105,6 +105,11 @@ export default function ProfileScreen() {
           <Text style={ui.buttonOutlineText}>Connect Whoop, Oura or Strava</Text>
         </Pressable>
       </Link>
+      <Link href="/settings" asChild>
+        <Pressable style={ui.buttonOutline} accessibilityRole="button">
+          <Text style={ui.buttonOutlineText}>Settings</Text>
+        </Pressable>
+      </Link>
       <Pressable style={ui.buttonOutline} accessibilityRole="button" onPress={logout}>
         <Text style={[ui.buttonOutlineText, { color: colors.danger }]}>Log out</Text>
       </Pressable>

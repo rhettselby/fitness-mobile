@@ -15,6 +15,10 @@ type AuthValue = {
   login: (username: string, password: string) => Promise<void>;
   register: (username: string, password: string, email: string) => Promise<void>;
   logout: () => Promise<void>;
+  // Deletes the account for good, then logs out. Throws if the password is wrong.
+  deleteAccount: (password: string) => Promise<void>;
+  // True after an account deletion, so the login screen can confirm it.
+  accountDeleted: boolean;
 };
 
 const AuthContext = createContext<AuthValue | null>(null);
@@ -29,6 +33,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const queryClient = useQueryClient();
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [accountDeleted, setAccountDeleted] = useState(false);
 
   // Restore the saved login when the app starts.
   useEffect(() => {
@@ -55,19 +60,28 @@ export function AuthProvider({ children }: PropsWithChildren) {
   const startSession = async ({ user: next, access, refresh }: authApi.AuthResponse) => {
     await tokenStorage.setTokens(access, refresh);
     await tokenStorage.setUser(next);
+    setAccountDeleted(false);
     setUser(next);
+  };
+
+  const endSession = async () => {
+    await tokenStorage.clear();
+    queryClient.clear(); // don't show the next user this one's cached data
+    setUser(null);
   };
 
   const value: AuthValue = {
     user,
     isLoading,
+    accountDeleted,
     login: async (username, password) => startSession(await authApi.login(username, password)),
     register: async (username, password, email) =>
       startSession(await authApi.register(username, password, email)),
-    logout: async () => {
-      await tokenStorage.clear();
-      queryClient.clear(); // don't show the next user this one's cached data
-      setUser(null);
+    logout: endSession,
+    deleteAccount: async (password) => {
+      await authApi.deleteAccount(password);
+      setAccountDeleted(true);
+      await endSession();
     },
   };
 

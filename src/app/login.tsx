@@ -10,7 +10,7 @@ import { useAuth } from '@/context/AuthContext';
 import { colors, ui } from '@/lib/theme';
 
 export default function LoginScreen() {
-  const { login } = useAuth();
+  const { login, accountDeleted } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -35,6 +35,8 @@ export default function LoginScreen() {
       contentContainerStyle={ui.content}
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled">
+      {/* Shown when the user lands here straight after deleting their account. */}
+      {accountDeleted && <Text style={ui.text}>Your account was deleted.</Text>}
       <Text style={ui.title}>Welcome back</Text>
       <TextInput
         style={ui.input}

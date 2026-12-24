@@ -33,6 +33,8 @@ function RootNavigator() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="groups/[id]" options={{ title: 'Group' }} />
         <Stack.Screen name="connections" options={{ title: 'Connections' }} />
+        <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+        <Stack.Screen name="delete-account" options={{ title: 'Delete account' }} />
       </Stack.Protected>
 
       <Stack.Protected guard={!user}>
